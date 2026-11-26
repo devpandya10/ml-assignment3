@@ -1,7 +1,6 @@
 # An Empirical and Theoretical Dissection of Visual Inductive Biases
 ### Machine Learning Assignment 3 — CIFAR-10 Benchmark Investigation
 **Candidate:** Dev Pandya &nbsp;|&nbsp; **Roll Number:** `M26CSE003` &nbsp;|&nbsp; **Deterministic Seed:** `26003`  
-**Repository:** [https://github.com/22AIML023Hiren/mlassignment3](https://github.com/22AIML023Hiren/mlassignment3)  
 **Final Report:** [report/main.pdf](report/main.pdf) (CVPR 2-Column Format, 10 Pages Content + 1 Page References)
 
 ---
@@ -137,7 +136,7 @@ mlassignment3/
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/22AIML023Hiren/mlassignment3.git
+git clone https://github.com/devpandya10/ml-assignment3.git
 cd mlassignment3
 
 # Install dependencies
