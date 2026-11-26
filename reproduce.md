@@ -10,7 +10,7 @@ The codebase has been designed and tested on standard Python 3.12 (CPU execution
 
 ```bash
 # Clone the repository
-git clone https://github.com/22AIML023Hiren/mlassignment3.git
+git clone https://github.com/devpandya10/ml-assignment3.git
 cd mlassignment3
 
 # Create and activate virtual environment (optional but recommended)
