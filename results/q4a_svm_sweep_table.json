@@ -1,0 +1,137 @@
+[
+  {
+    "kernel": "linear",
+    "C": 0.01,
+    "train_acc": 0.9546,
+    "val_acc": 0.738,
+    "n_support_vectors": 2001,
+    "sv_fraction": 0.4002,
+    "train_size": 5000
+  },
+  {
+    "kernel": "linear",
+    "C": 0.1,
+    "train_acc": 0.96,
+    "val_acc": 0.7332,
+    "n_support_vectors": 1123,
+    "sv_fraction": 0.2246,
+    "train_size": 5000
+  },
+  {
+    "kernel": "linear",
+    "C": 1.0,
+    "train_acc": 0.9708,
+    "val_acc": 0.7284,
+    "n_support_vectors": 889,
+    "sv_fraction": 0.1778,
+    "train_size": 5000
+  },
+  {
+    "kernel": "linear",
+    "C": 10.0,
+    "train_acc": 0.9778,
+    "val_acc": 0.7194,
+    "n_support_vectors": 836,
+    "sv_fraction": 0.1672,
+    "train_size": 5000
+  },
+  {
+    "kernel": "linear",
+    "C": 100.0,
+    "train_acc": 0.9844,
+    "val_acc": 0.7176,
+    "n_support_vectors": 805,
+    "sv_fraction": 0.161,
+    "train_size": 5000
+  },
+  {
+    "kernel": "rbf",
+    "C": 0.01,
+    "train_acc": 0.9186,
+    "val_acc": 0.7244,
+    "n_support_vectors": 4805,
+    "sv_fraction": 0.961,
+    "train_size": 5000
+  },
+  {
+    "kernel": "rbf",
+    "C": 0.1,
+    "train_acc": 0.9522,
+    "val_acc": 0.7342,
+    "n_support_vectors": 3064,
+    "sv_fraction": 0.6128,
+    "train_size": 5000
+  },
+  {
+    "kernel": "rbf",
+    "C": 1.0,
+    "train_acc": 0.963,
+    "val_acc": 0.7358,
+    "n_support_vectors": 1751,
+    "sv_fraction": 0.3502,
+    "train_size": 5000
+  },
+  {
+    "kernel": "rbf",
+    "C": 10.0,
+    "train_acc": 0.984,
+    "val_acc": 0.7284,
+    "n_support_vectors": 1303,
+    "sv_fraction": 0.2606,
+    "train_size": 5000
+  },
+  {
+    "kernel": "rbf",
+    "C": 100.0,
+    "train_acc": 0.999,
+    "val_acc": 0.7238,
+    "n_support_vectors": 1279,
+    "sv_fraction": 0.2558,
+    "train_size": 5000
+  },
+  {
+    "kernel": "poly",
+    "C": 0.01,
+    "train_acc": 0.6066,
+    "val_acc": 0.514,
+    "n_support_vectors": 4287,
+    "sv_fraction": 0.8574,
+    "train_size": 5000
+  },
+  {
+    "kernel": "poly",
+    "C": 0.1,
+    "train_acc": 0.8444,
+    "val_acc": 0.675,
+    "n_support_vectors": 2946,
+    "sv_fraction": 0.5892,
+    "train_size": 5000
+  },
+  {
+    "kernel": "poly",
+    "C": 1.0,
+    "train_acc": 0.9386,
+    "val_acc": 0.7156,
+    "n_support_vectors": 1799,
+    "sv_fraction": 0.3598,
+    "train_size": 5000
+  },
+  {
+    "kernel": "poly",
+    "C": 10.0,
+    "train_acc": 0.9734,
+    "val_acc": 0.725,
+    "n_support_vectors": 1197,
+    "sv_fraction": 0.2394,
+    "train_size": 5000
+  },
+  {
+    "kernel": "poly",
+    "C": 100.0,
+    "train_acc": 0.9954,
+    "val_acc": 0.7216,
+    "n_support_vectors": 1067,
+    "sv_fraction": 0.2134,
+    "train_size": 5000
+  }
+]

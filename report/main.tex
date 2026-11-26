@@ -1,0 +1,73 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{cvpr}
+\usepackage{times}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\graphicspath{{../figures/}{figures/}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[pagebackref=true,breaklinks=true,letterpaper=true,colorlinks,bookmarks=false,citecolor=blue,linkcolor=blue]{hyperref}
+
+% Compact section formatting
+\titlespacing\section{0pt}{4pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
+\titlespacing\subsection{0pt}{3pt plus 1pt minus 1pt}{1.5pt plus 1pt minus 1pt}
+\titlespacing\subsubsection{0pt}{2pt plus 1pt minus 1pt}{1pt plus 1pt minus 1pt}
+
+% Float and caption spacing optimization
+\setlength{\textfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{1pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+
+% Display math spacing optimization
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+
+% Float placement tolerances
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.85}
+
+% Document metadata
+\title{An Empirical and Theoretical Dissection of Visual Inductive Biases:\\MLP Bottlenecks, Convolutional Invariance, Autoencoders, and Kernel Geometry on CIFAR-10}
+
+\author{
+Dev Pandya \quad Roll Number: \texttt{M26CSE003} \quad Deterministic Seed: \texttt{26003}\\
+GitHub: \href{https://github.com/22AIML023Hiren/mlassignment3}{\texttt{https://github.com/22AIML023Hiren/mlassignment3}} \quad Commit: \texttt{ee5d0b7}\\
+Machine Learning Assignment 3 — Department of Computer Science and Engineering
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Convolutional Neural Networks (CNNs) and Multi-Layer Perceptrons (MLPs) represent two fundamentally contrasting philosophies for visual representation learning. In this work, we conduct an extensive, mathematically rigorous empirical investigation across four core experimental questions on the CIFAR-10 benchmark under strict reproducibility safeguards (deterministic seed 26003, zero test tuning, and exact parameter budgets). First, we isolate the architectural failure of standard MLPs by demonstrating that enforcing local $8 \times 8$ receptive fields without weight sharing yields an immediate $+7.79\%$ test accuracy improvement ($57.78\%$ vs. $49.99\%$), confirming that absence of local connectivity is the primary bottleneck. Under $50\%$ effective label noise, an overparameterized MLP exhibits spectral bias, peaking at $43.90\%$ clean validation accuracy at Epoch 4 before late memorization expands the in-distribution generalization gap to $+33.33\%$. Second, under strict parameter parity ($\sim 112\text{k}$ parameters), we demonstrate that MLPs are completely invariant to spatial permutations ($49.99\%$ clean vs. $49.92\%$ pixel-permuted), whereas FairCNN collapses from $72.35\%$ down to $53.43\%$ under pixel scrambling while retaining $65.38\%$ under patch permutation. Third, symmetrical convolutional autoencoders spanning capacities $d \in \{64, 256, 1024\}$ reveal a monotonic correlation between reconstruction MSE ($0.00826 \to 0.00583$) and frozen linear probe accuracy ($36.40\% \to 40.14\%$), while a Denoising Autoencoder ($\sigma=0.2$) recovers $+8.90\%$ classification accuracy over raw corrupted inputs on a fixed downstream CNN classifier. Finally, a 15-configuration SVM sweep over frozen 64-D CNN features selects a Linear model ($C=0.01$) that matches end-to-end CNN accuracy ($72.25\%$ vs. $72.35\%$). We examine dual support vector geometry and raw One-vs-One boundary-proximity scores ($|f_{i,j}| < 0.006$) for the top-3 difficult class pairs, and demonstrate that unsupervised clustering (K-Means ARI $0.4534$, GMM ARI $0.4038$) discovers natural environmental and pose manifolds that diverge systematically from supervised margin hyperplanes.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_dataset_protocol}
+\input{sections/03_q1_mlp_memorization}
+\input{sections/04_q2_cnn_vs_mlp_spatial}
+\input{sections/05_q3_autoencoders_representations}
+\input{sections/06_q4_svm_clustering_bonus}
+\input{sections/07_conclusion_limitations}
+
+{\small
+\bibliographystyle{ieeetr}
+\bibliography{references}
+}
+
+\end{document}

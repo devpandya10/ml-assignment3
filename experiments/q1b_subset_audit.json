@@ -1,0 +1,11 @@
+{
+  "n_train": 45000,
+  "nominal_noise_rate": 0.5,
+  "effective_noise_rate": 0.4494,
+  "unselected_clean_subset_acc": 0.8068888888888889,
+  "corrupted_subset_acc_vs_noisy_target": 0.5979111111111111,
+  "corrupted_subset_acc_vs_true_clean_target": 0.20866666666666667,
+  "clean_val_acc": 0.3426,
+  "discrepancy_gap_noisy_vs_val": 0.25531111111111104,
+  "true_generalization_gap_clean_train_vs_val": 0.46428888888888886
+}

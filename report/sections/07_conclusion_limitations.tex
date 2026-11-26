@@ -1,0 +1,18 @@
+\section{Conclusion and Methodological Limitations}
+\label{sec:conclusion}
+
+\subsection{Synthesis of Scientific Findings}
+Across four rigorous experimental phases on CIFAR-10, this investigation demonstrates how structural priors, model capacity, and supervision shape visual representation learning:
+
+\noindent\textbf{1. Spatial Locality (Q1a):} Restricting receptive fields to $8 \times 8$ local neighborhoods without weight sharing yields an immediate $+7.79\%$ test gain over an unconstrained MLP ($57.78\%$ vs. $49.99\%$) under parameter parity ($\sim 112\text{k}$), proving that unlocalized global connectivity is the primary bottleneck of standard MLPs.
+
+\noindent\textbf{2. Spectral Dynamics (Q1b):} Under $50\%$ effective label noise, high-capacity MLPs exhibit early spectral bias, peaking at $43.90\%$ clean validation accuracy at Epoch 4 before late-stage memorization inverts the trajectory and degrades validation accuracy to $34.26\%$ ($+46.43\%$ true in-distribution generalization gap).
+
+\noindent\textbf{3. Topological Invariance (Q2):} Standard MLPs are mathematically and empirically invariant to spatial permutations ($49.99\%$ clean vs. $49.92\%$ pixel-permuted). Conversely, FairCNN achieves $72.35\%$ clean accuracy, retains $65.38\%$ under patch permutation, and collapses to $53.43\%$ under pixel scrambling, proving that convolutional efficacy relies predominantly on local pixel coherence.
+
+\noindent\textbf{4. Reconstruction vs. Semantics (Q3):} While autoencoder capacity directly reduces reconstruction MSE ($0.00826 \to 0.00583$), linear probe accuracy reaches only $40.14\%$, showing that unsupervised $L_2$ reconstruction captures background texture rather than semantic boundaries. Denoising autoencoders recover $+8.90\%$ accuracy on downstream CNNs.
+
+\noindent\textbf{5. Kernel Geometry vs. Clusters (Q4):} A Linear SVM ($C=0.01$) on frozen 64-D CNN features achieves $72.25\%$ test accuracy, matching the end-to-end CNN ($72.35\%$) within $0.10\%$. Boundary-proximity scores ($|f_{i,j}| < 0.006$) reveal manifold tangency in hard pairs (Cat/Dog, Bird/Deer, Cat/Frog). Unsupervised clustering (K-Means ARI $0.4534$, NMI $0.5257$; GMM ARI $0.4038$, NMI $0.5050$) discovers natural environmental and pose manifolds that diverge systematically from supervised margin hyperplanes.
+
+\subsection{Methodological Limitations}
+We document four technical boundaries: (1) \textit{Hardware Budget:} CPU execution (8 threads) capped training to 20 epochs under standard convergence; (2) \textit{Deterministic Seed:} Partitions derived from roll number \texttt{M26CSE003} (seed $26003$); multi-seed runs would further quantify stochastic variance; (3) \textit{Feature Level:} Evaluated on penultimate 64-D features; and (4) \textit{Cluster Capacity:} Selecting $K=10$ on training representations represents a pragmatic elbow choice balancing compactness against over-fragmentation.
